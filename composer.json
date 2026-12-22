@@ -1,0 +1,54 @@
+{
+    "name": "siteinel/core",
+    "description": "Shared Siteinel core for plugins and packages",
+    "keywords": [
+        "Siteinel",
+        "core"
+    ],
+    "homepage": "https://siteinel.app",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "James Johnson",
+            "homepage": "https://siteinel.app",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.5"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "pestphp/pest": "^5.4",
+        "phpstan/phpstan": "^2.1",
+        "spatie/ray": "^1.28"
+    },
+    "suggest": {
+        "ext-sodium": "Required for Ed25519 push and artifact signing (WordPress provides sodium_compat when the extension is missing)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Siteinel\\Core\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Siteinel\\Core\\Tests\\": "tests"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "format": "vendor/bin/pint",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=1G"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
